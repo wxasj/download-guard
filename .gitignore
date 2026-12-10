@@ -1,0 +1,15 @@
+dist/
+tests/run-data/
+tests/ipc-data/
+tests/install-smoke/
+test-data/
+test-install/
+__pycache__/
+*.pyc
+*.pdb
+*.mdb
+*.obj
+*.o
+*.suo
+*.user
+.vs/

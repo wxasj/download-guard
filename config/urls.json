@@ -1,0 +1,14 @@
+{
+  "version": "2026.12.10-r1",
+  "badDomains": [
+    "down-load-soft.example",
+    "malware-download.example"
+  ],
+  "suspiciousKeywords": [
+    "free-crack",
+    "keygen",
+    "破解",
+    "绿色版",
+    "加速器破解"
+  ]
+}

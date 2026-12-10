@@ -1,0 +1,220 @@
+{
+  "version": "2026.12.1",
+  "familyCaps": {
+    "trust": 40,
+    "behavior": 55,
+    "source": 25,
+    "structure": 25
+  },
+  "hard": [
+    {
+      "id": "SIG.REVOKED",
+      "feature": "signature.revoked",
+      "op": "eq",
+      "value": true,
+      "level": "high",
+      "reason": "数字签名证书已被吊销，文件来源与完整性不可信"
+    },
+    {
+      "id": "URL.BAD_CAMPAIGN",
+      "feature": "url.bad_campaign",
+      "op": "eq",
+      "value": true,
+      "level": "high",
+      "reason": "下载来源命中本地恶意分发活动库（临时判定，完整文件到达后会复核）"
+    }
+  ],
+  "score": [
+    {
+      "id": "SIG.UNSIGNED",
+      "feature": "signature.unsigned",
+      "op": "eq",
+      "value": true,
+      "weight": 20,
+      "family": "trust",
+      "reason": "无有效数字签名，发布者与文件完整性无法验证"
+    },
+    {
+      "id": "SIG.INVALID",
+      "feature": "signature.invalid",
+      "op": "eq",
+      "value": true,
+      "weight": 25,
+      "family": "trust",
+      "reason": "数字签名摘要无效，文件可能在签名后被修改"
+    },
+    {
+      "id": "SIG.UNTRUSTED",
+      "feature": "signature.untrusted",
+      "op": "eq",
+      "value": true,
+      "weight": 20,
+      "family": "trust",
+      "reason": "签名存在，但证书链或信任策略未通过"
+    },
+    {
+      "id": "SIG.UNKNOWN",
+      "feature": "signature.unknown",
+      "op": "eq",
+      "value": true,
+      "weight": 5,
+      "family": "trust",
+      "reason": "无法完成数字签名验证，证据不足"
+    },
+    {
+      "id": "BEH.SILENT",
+      "feature": "behavior.silent_install",
+      "op": "eq",
+      "value": true,
+      "weight": 15,
+      "family": "behavior",
+      "reason": "检测到静默安装参数，安装过程可能不显示界面"
+    },
+    {
+      "id": "BEH.BUNDLE",
+      "feature": "behavior.bundle_count",
+      "op": "gte",
+      "value": 2,
+      "weight": 20,
+      "family": "behavior",
+      "reason": "检测到 {behavior.bundle_count} 个随包组件，可能包含用户未选择的软件"
+    },
+    {
+      "id": "BEH.STARTUP",
+      "feature": "behavior.startup",
+      "op": "eq",
+      "value": true,
+      "weight": 20,
+      "family": "behavior",
+      "reason": "安装包包含写入开机自启动的逻辑"
+    },
+    {
+      "id": "BEH.SERVICE",
+      "feature": "behavior.service",
+      "op": "eq",
+      "value": true,
+      "weight": 15,
+      "family": "behavior",
+      "reason": "检测到安装服务或计划任务的能力"
+    },
+    {
+      "id": "BEH.SHORTCUT",
+      "feature": "behavior.shortcut",
+      "op": "eq",
+      "value": true,
+      "weight": 8,
+      "family": "behavior",
+      "reason": "包含强制创建桌面或开始菜单快捷方式的逻辑"
+    },
+    {
+      "id": "BEH.AD_MODULE",
+      "feature": "behavior.ad_module",
+      "op": "eq",
+      "value": true,
+      "weight": 25,
+      "family": "behavior",
+      "reason": "检测到广告弹窗模块或广告域名特征"
+    },
+    {
+      "id": "BEH.BROWSER_HIJACK",
+      "feature": "behavior.browser_hijack",
+      "op": "eq",
+      "value": true,
+      "weight": 25,
+      "family": "behavior",
+      "reason": "检测到浏览器主页、搜索或扩展劫持特征"
+    },
+    {
+      "id": "BEH.DOWNLOAD_EXEC",
+      "feature": "behavior.download_exec",
+      "op": "eq",
+      "value": true,
+      "weight": 15,
+      "family": "behavior",
+      "reason": "包含下载并执行其他组件的逻辑"
+    },
+    {
+      "id": "BEH.ENCODED_CMD",
+      "feature": "behavior.encoded_command",
+      "op": "eq",
+      "value": true,
+      "weight": 10,
+      "family": "behavior",
+      "reason": "包含编码/混淆的命令执行特征"
+    },
+    {
+      "id": "STR.PACKED",
+      "feature": "pe.packed",
+      "op": "eq",
+      "value": true,
+      "weight": 10,
+      "family": "structure",
+      "reason": "检测到加壳或高熵结构，文件内容不易审计"
+    },
+    {
+      "id": "STR.EMBEDDED",
+      "feature": "pe.embedded_count",
+      "op": "gte",
+      "value": 2,
+      "weight": 15,
+      "family": "structure",
+      "reason": "检测到嵌入的额外可执行载荷"
+    },
+    {
+      "id": "SRC.MIME_MISMATCH",
+      "feature": "file.mime_mismatch",
+      "op": "eq",
+      "value": true,
+      "weight": 10,
+      "family": "source",
+      "reason": "下载文件的 MIME 类型与实际扩展名不一致"
+    },
+    {
+      "id": "SRC.IP_LITERAL",
+      "feature": "url.ip_literal",
+      "op": "eq",
+      "value": true,
+      "weight": 10,
+      "family": "source",
+      "reason": "通过 IP 地址直接下载，来源难以验证"
+    },
+    {
+      "id": "SRC.KEYWORD",
+      "feature": "url.suspicious_keyword",
+      "op": "eq",
+      "value": true,
+      "weight": 10,
+      "family": "source",
+      "reason": "下载地址或文件名包含高风险诱导关键词"
+    },
+    {
+      "id": "SRC.NO_HTTPS",
+      "feature": "url.https",
+      "op": "eq",
+      "value": false,
+      "weight": 5,
+      "family": "source",
+      "reason": "下载连接未使用 HTTPS"
+    }
+  ],
+  "suppress": [
+    {
+      "id": "SIG.TRUSTED_CLEAN",
+      "all": [
+        {
+          "feature": "signature.trusted",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "feature": "behavior.strong_count",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "weight": -10,
+      "family": "trust",
+      "reason": "签名有效，且未发现安装包行为特征"
+    }
+  ]
+}

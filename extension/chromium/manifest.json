@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Download Guard — 下载安全防护",
+  "version": "1.0.0",
+  "description": "监控下载并在下载开始时分析安装包风险；最终处置由用户确认。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw1mm91d6+QLsoCrEWB8l9XMLubKzCEQqv/gqSsr7XCQSnm39NDIAgJLB96BxdfLt3M732Cssu+sRY1MLBcinw6xs6CFzyP9wFsLWN9DtgBL2Wym4DhJQPR7UhAcag+IL01Cx5MkXBFxIV8OlutwOLecNDbGFJAW6Cgb0R27WBttOzs8+QH6/BuJ3GM+JofmE9SCAlh8XG7tO3MvZiXopDmScL0xbC8MrHdkD0UszWGzh2oXsOSVmF+6ouGCK9RHkoh7ok08bNt+sprxK+3N+KoiGWo6Tqu7EmvWkc1zgtvvq4C1MZcG7PrDR+zIfwb/E6k8hmiIgTQyf+VvuLRfqdQIDAQAB",
+  "permissions": [
+    "downloads",
+    "nativeMessaging",
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Download Guard",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "128": "icons/icon128.png",
+    "48": "icons/icon48.png",
+    "32": "icons/icon32.png"
+  },
+  "minimum_chrome_version": "120"
+}

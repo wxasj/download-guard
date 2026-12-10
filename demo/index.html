@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Download Guard 本地演示下载页</title>
+  <style>
+    body { font-family: "Microsoft YaHei", sans-serif; max-width: 720px; margin: 60px auto; color: #17263a; }
+    h1 { color: #115e59; }
+    .card { border: 1px solid #d8e2ea; border-radius: 12px; padding: 18px 22px; margin: 14px 0; }
+    .tag { font-size: 12px; padding: 3px 8px; border-radius: 10px; background: #fef1f0; color: #b42318; margin-left: 8px; }
+    a { color: #0f766e; font-weight: 700; }
+    p { color: #52677b; line-height: 1.65; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Download Guard 演示下载页</h1>
+  <p>这些文件只用于本机检测演示，内容为无害的 <code>.cmd</code> 文本，不会安装或修改任何东西。
+     请先加载浏览器扩展并启动本地 Agent，再点击下载。</p>
+
+  <div class="card">
+    <strong>高风险行为演示</strong><span class="tag">预期：高风险</span>
+    <p>包含静默安装、多个随包组件、自启动、广告模块等静态特征字符串。</p>
+    <a href="/high-risk-demo.cmd" download>下载 high-risk-demo.cmd</a>
+    <span style="color:#7b8ea1"> · </span>
+    <a href="/high-risk-demo.exe" download>下载 high-risk-demo.exe（若 .cmd 被浏览器阻止）</a>
+  </div>
+
+  <div class="card">
+    <strong>已知流氓软件哈希演示</strong><span class="tag">预期：已知流氓软件</span>
+    <p>完整 SHA-256 命中本地签名库中的演示条目。</p>
+    <a href="/known-pup-demo.cmd" download>下载 known-pup-demo.cmd</a>
+  </div>
+
+  <div class="card">
+    <strong>无签名普通脚本</strong><span class="tag">预期：可疑</span>
+    <p>没有高风险行为，但脚本没有 Authenticode 签名。</p>
+    <a href="/benign-demo.cmd" download>下载 benign-demo.cmd</a>
+  </div>
+
+  <p style="margin-top:28px;font-size:12px;color:#7b8ea1">
+    下载完成后，系统通知区域应出现原生风险卡片。拦截并删除必须在卡片中由你点击确认。
+  </p>
+</body>
+</html>

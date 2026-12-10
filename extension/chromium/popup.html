@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <strong>下载安全防护</strong>
+      <span>Download Guard</span>
+    </div>
+    <i id="dot" title="连接状态"></i>
+  </header>
+
+  <main>
+    <div id="status" class="status">正在检查本地防护…</div>
+    <section id="last" class="last hidden">
+      <div class="row">
+        <b id="lastName">—</b>
+        <span id="lastLevel" class="level">—</span>
+      </div>
+      <p id="lastReason">—</p>
+    </section>
+    <p class="hint">扩展只采集下载元数据。文件分析、风险提示与删除确认均由本地原生应用完成。</p>
+  </main>
+
+  <footer>
+    <button id="details">打开处理中心</button>
+    <button id="reconnect" class="secondary">重连本地防护</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

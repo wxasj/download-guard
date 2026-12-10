@@ -1,0 +1,13 @@
+{
+  "version": "2026.12.10-r3",
+  "entries": [
+    {
+      "name": "PUP.Demo.Bundle",
+      "source": "local-test-fixture",
+      "firstSeen": "2026-12-10",
+      "sha256": "29a807b33f87ea1599b839a1d60272bd015b55deff166b1bfadbb1c01728ada9",
+      "reason": "测试样本：完整文件哈希命中本地已知流氓软件库（演示条目 PUP-DEMO-001）",
+      "category": "bundleware"
+    }
+  ]
+}
